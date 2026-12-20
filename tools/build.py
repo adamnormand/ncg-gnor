@@ -38,7 +38,7 @@ T = {
 "fr": dict(
   lang="fr-CA", site="Groupe GESTNORD Inc.",
   nav=dict(home="Entreprise", divisions="Divisions", nouvelles="Nouvelles", carrieres="Carrières", contact="Contact"),
-  skip="Aller au contenu", menu="Menu", other_lang="English (Canada)", other_short="EN", this_short="FR",
+  skip="Aller au contenu", menu="Menu", other_lang="English", other_short="EN", this_short="FR",
   divisions_top=[("ewmc", "East to West Mining and Construction Solutions Inc."), ("lesagetransport", "Lesage Transport Ltée"), ("immofer", "Immofer Investissements Inc.")],
   visit="Allez vers le site web",
   join_title="Devenez membre de notre grande famille engagée !",
@@ -355,7 +355,7 @@ def header(c, overlay=False):
         '<li><a href="%s"%s>%s</a></li>' % (c.page(s), ' aria-current="page"' if s == c.slug else "", t["nav"][s])
         for s in NAV)
     top = "".join(f'<li><a href="{c.page("divisions")}#{a}">{e(n)}</a></li>' for a, n in t["divisions_top"])
-    names = {"fr": "Français", "en": "English (Canada)"}
+    names = {"fr": "Français", "en": "English"}
     lang_top = (f'<nav class="gg-lang" aria-label="{"Langues" if c.lang == "fr" else "Languages"}">'
                 f'<a href="{c.page(c.slug)}" lang="{c.lang}" aria-current="true">{names[c.lang]}</a>'
                 f'<a href="{c.other()}" lang="{other}" hreflang="{other}-CA">{names[other]}</a></nav>')
