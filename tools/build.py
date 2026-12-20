@@ -20,7 +20,7 @@ PAGES = {
     "post-nouveau-site-web": "nouveau-site-web/",
     "post-gestnord": "gestnord/",
 }
-NAV = ["home", "divisions", "nouvelles", "carrieres", "contact"]
+NAV = ["home", "divisions", "carrieres", "contact"]  # News removed at Adam's request
 
 DIVS = [
     dict(key="ewmc", url="https://ewmc.ca/", logo="ewmc-logo.png", wide="ewmc-logo-wide.png", bg="ewmc-bg.jpg",
@@ -291,6 +291,7 @@ PRIVACY = {
 ],
 }
 
+NEWS_SLUGS = ["nouvelles", "post-nouveau-site-web", "post-gestnord"]
 POST_ORDER = ["post-nouveau-site-web", "post-gestnord"]
 
 def e(s): return html.escape(s, quote=True)
@@ -351,21 +352,26 @@ def header(c, overlay=False):
     t = c.t
     other = "en" if c.lang == "fr" else "fr"
     items = "".join(
-        '<li><a href="%s"%s>%s</a></li>' % (c.page(s), ' aria-current="page"' if (s == c.slug or (c.slug.startswith("post-") and s == "nouvelles")) else "", t["nav"][s])
+        '<li><a href="%s"%s>%s</a></li>' % (c.page(s), ' aria-current="page"' if s == c.slug else "", t["nav"][s])
         for s in NAV)
     top = "".join(f'<li><a href="{c.page("divisions")}#{a}">{e(n)}</a></li>' for a, n in t["divisions_top"])
-    lang = lambda cls: (f'<div class="{cls}"><a href="{c.page(c.slug)}" lang="{c.lang}" aria-current="true">{t["this_short"]}</a><span aria-hidden="true">/</span>'
-                        f'<a href="{c.other()}" lang="{other}" hreflang="{other}-CA" title="{e(t["other_lang"])}">{e(t["other_lang"])}</a></div>')
+    names = {"fr": "Français", "en": "English (Canada)"}
+    lang_top = (f'<nav class="gg-lang" aria-label="{"Langues" if c.lang == "fr" else "Languages"}">'
+                f'<a href="{c.page(c.slug)}" lang="{c.lang}" aria-current="true">{names[c.lang]}</a>'
+                f'<a href="{c.other()}" lang="{other}" hreflang="{other}-CA">{names[other]}</a></nav>')
+    lang_m = (f'<div class="lang lang-mobile"><a href="{c.page(c.slug)}" lang="{c.lang}" aria-current="true">{names[c.lang]}</a><span aria-hidden="true">/</span>'
+              f'<a href="{c.other()}" lang="{other}" hreflang="{other}-CA">{names[other]}</a></div>')
     navlabel = "Navigation principale" if c.lang == "fr" else "Main navigation"
     return f'''<div class="topbar"><div class="wrap topbar-inner">
-  <nav aria-label="Divisions"><ul class="topbar-divs"><li class="topbar-brand">Le Groupe GESTNORD</li>{top}</ul></nav>
-  {lang("lang")}
+  <div class="gg-drop"><button class="gg-opener" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="gg-menu"><span class="gg-burger" aria-hidden="true"></span><span class="gg-label">LE GROUPE GESTNORD</span></button>
+  <ul class="gg-menu" id="gg-menu">{top}</ul></div>
+  {lang_top}
 </div></div>
 <header class="site-header{" header-overlay" if overlay else ""}"><div class="wrap header-inner">
   <a class="logo" href="{c.page("home")}"><img src="{c.img("logo-header.png")}" alt="Groupe GESTNORD Inc." width="700" height="221"></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="bars" aria-hidden="true"></span><span>{t["menu"]}</span></button>
   <nav id="main-nav" class="main-nav" aria-label="{navlabel}"><ul>{items}</ul>
-    {lang("lang lang-mobile")}
+    {lang_m}
   </nav>
 </div></header>
 '''
@@ -421,7 +427,6 @@ def home(c):
   <div class="hero-inner"><img class="hero-logo" src="{c.img("logo-hero.webp")}" alt="Groupe GESTNORD" width="1920" height="523"></div></section>
 <section class="tiles"><h1 class="sr-only">Le Groupe GESTNORD Inc.</h1><div class="tiles-grid">{tiles}</div></section>
 <section class="join"><div class="wrap join-grid"><h2>{e(t["join_title"])}</h2><div><p>{e(t["join_text"])}</p><a class="btn btn-dark" href="{c.page("carrieres")}"><span aria-hidden="true">→ </span>{e(t["join_btn"])}</a></div></div></section>
-<section class="recent"><div class="wrap"><h2 class="center">{e(t["recent"])}</h2><div class="news-grid news-grid-2">{news}</div></div></section>
 <section class="about"><div class="wrap split"><div class="split-media"><img src="{c.img("about-building.jpg")}" alt="" width="1145" height="957" loading="lazy"></div>
   <div class="split-text"><h2>{e(t["about_title"])}</h2>{about}<a class="btn" href="{c.page("contact")}">{e(t["contact_us"])}</a></div></div></section>
 <section class="our-divs"><div class="wrap split split-rev"><div class="split-text"><h2>{e(t["our_divisions"])}</h2>{divs}<a class="btn" href="{c.page("divisions")}">{e(t["more_divisions"])}</a></div>
@@ -601,14 +606,20 @@ def main():
     written = []
     for lang in LANGS:
         for slug in PAGES:
+            if slug in NEWS_SLUGS:
+                continue
             written.append(build_page(lang, slug))
+    # News removed: old news/post URLs redirect to the language home
+    for lang in LANGS:
+        for slug in NEWS_SLUGS:
+            redirect(os.path.join(ROOT, lang, PAGES[slug], "index.html"), "../../" + lang + "/", "Accueil / Home")
     redirect(os.path.join(ROOT, "index.html"), "./fr/", "Continuer vers le site / Continue to the site")
     # old WordPress URLs
     redirect(os.path.join(ROOT, "fr", "entreprise", "index.html"), "../", "Entreprise")
     redirect(os.path.join(ROOT, "en", "entreprise", "index.html"), "../", "Company")
     redirect(os.path.join(ROOT, "entreprise", "index.html"), "../fr/", "Entreprise")
     for slug in ["divisions", "nouvelles", "carrieres", "contact", "assist", "politique-de-confidentialite", "landing", "nouveau-site-web", "gestnord"]:
-        redirect(os.path.join(ROOT, slug, "index.html"), "../fr/" + slug + "/", slug)
+        redirect(os.path.join(ROOT, slug, "index.html"), "../fr/" if slug in ("nouvelles", "nouveau-site-web", "gestnord") else "../fr/" + slug + "/", slug)
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(NOT_FOUND)
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
