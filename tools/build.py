@@ -394,7 +394,7 @@ def footer(c):
             f'<li><a href="https://immofer.ca/" target="_blank" rel="noopener">{e(fd[3])}</a></li>')
     return f'''<footer class="site-footer"><div class="wrap footer-grid">
   <div class="footer-brand"><a href="{c.page("home")}"><img src="{c.img("logo-footer.svg")}" alt="GESTNORD Investissements" width="260" height="94" loading="lazy"></a><p>{e(t["footer_about"])}</p></div>
-  <div><h3>{e(t["coords"])}</h3><address><a href="{MAPS}" target="_blank" rel="noopener">34, rue du Camp,<br>Fermont (Québec)<br>G0G1J0</a><br><a href="tel:5142223064">(514) 222-3064</a><br><a href="mailto:info@gestnord.ca">info@gestnord.ca</a></address></div>
+  <div><h3>{e(t["coords"])}</h3><address><a href="{MAPS}" target="_blank" rel="noopener">34, rue du Camp,<br>Fermont (Québec)<br>G0G1J0</a><br><a href="tel:4182873833">(418) 287-3833</a><br><a href="mailto:info@gestnord.ca">info@gestnord.ca</a></address></div>
   <div><h3>{e(t["contact"])}</h3><ul>{nav}</ul></div>
   <div><h3>{e(t["nos_divisions"])}</h3><ul>{divs}</ul></div>
 </div>
@@ -442,7 +442,7 @@ def divisions(c):
     for i, d in enumerate(DIVS):
         k = d["key"]
         paras = "".join(f"<p>{e(x)}</p>" for x in t["div_body"][k])
-        tel_btn = "5142223064" if k == "immofer" else d["tel"]   # original site: Immofer call button dials the head office
+        tel_btn = "4182873833" if k == "immofer" else d["tel"]   # original site: Immofer call button dials the head office
         info = f'''<div class="div-info"><img class="div-logo" src="{c.img(d["wide"])}" alt="{e(t["div_names"][k])}" loading="lazy">
       <h2>{e(t["div_names"][k])}</h2>{paras}
       <ul class="contact-list"><li>{PHONE_ICON}<a href="tel:{d["tel"]}">{d["phone"]}</a></li><li>{MAIL_ICON}<a href="mailto:{d["email"]}">{d["email"]}</a></li><li>{PIN_ICON}<a href="{MAPS}" target="_blank" rel="noopener">{e(t["div_addr"])}</a></li></ul>
@@ -501,7 +501,7 @@ def contact(c):
     t = c.t
     intro = "".join(f"<p>{e(x)}</p>" for x in t["contact_intro"])
     social = "".join(f"<p>{e(x)}</p>" for x in t["contact_social"])
-    details = f'''<ul class="contact-list big"><li>{PHONE_ICON}<a href="tel:5142223064">(514) 222-3064</a></li><li>{MAIL_ICON}<a href="mailto:info@gestnord.ca">info@gestnord.ca</a></li>
+    details = f'''<ul class="contact-list big"><li>{PHONE_ICON}<a href="tel:4182873833">(418) 287-3833</a></li><li>{MAIL_ICON}<a href="mailto:info@gestnord.ca">info@gestnord.ca</a></li>
     <li>{PIN_ICON}<a href="{MAPS}" target="_blank" rel="noopener">34, rue du Camp,<br>Fermont (Québec) G0G1J0</a></li></ul>'''
     subj = "Demande%20-%20gestnord.ca" if c.lang == "fr" else "Inquiry%20-%20gestnord.ca"
     return (page_title_bar(c, t["nav"]["contact"], [crumb_home(c), t["nav"]["contact"]])
@@ -518,7 +518,7 @@ def assist(c):
     t = c.t
     return (page_title_bar(c, "Assist", [crumb_home(c), "Assist"])
       + f'''<section class="assist"><div class="wrap center narrow"><h2>{e(t["assist_title"])}</h2><p>{e(t["assist_text"])}</p>
-  <p><a class="btn btn-dark" href="mailto:info@gestnord.ca?subject=Assist">{e(t["assist_btn"])}</a> <a class="btn" href="tel:5142223064">(514) 222-3064</a></p></div></section>
+  <p><a class="btn btn-dark" href="mailto:info@gestnord.ca?subject=Assist">{e(t["assist_btn"])}</a> <a class="btn" href="tel:4182873833">(418) 287-3833</a></p></div></section>
 ''')
 
 def privacy(c):
